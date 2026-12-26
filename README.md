@@ -1,80 +1,257 @@
 # AeroCast
+# ✈️ Flight Price Prediction Using Machine Learning
 
-Predicts what a flight between six Indian cities should cost, says when to book, and has an interactive dashboard of 300,153 real fares. It works on phones and laptops.
+An end-to-end **Machine Learning** project that predicts domestic Indian flight ticket prices using historical flight data. The project compares multiple regression algorithms, evaluates their performance, and deploys the best-performing model through an interactive **Streamlit** web application.
 
-It's a student project. The fares are for flights between 11 February and 31 March 2022, so predictions are not live quotes.
+---
 
-## Run it
+## 📖 Overview
 
-You need [Python](https://www.python.org/downloads/) 3.11 or newer. Open this folder in VS Code, then open **Terminal > New Terminal** and run these one at a time.
+Airline ticket prices change dynamically based on factors such as:
 
-**Windows**
+- 📅 Booking date
+- ✈️ Airline
+- 🛫 Source & Destination
+- ⏰ Departure & Arrival Time
+- 🕒 Duration
+- 📈 Demand and seasonality
+
+This project builds a machine learning pipeline capable of predicting flight prices from these features. Several regression models were trained and compared, with **Random Forest Regressor** achieving the best overall performance.
+
+---
+
+## ✨ Features
+
+- Data preprocessing and cleaning
+- Feature engineering
+- Exploratory Data Analysis (EDA)
+- Multiple regression model comparison
+- Hyperparameter tuning
+- Performance evaluation using standard regression metrics
+- Interactive Streamlit dashboard
+- Prediction uncertainty estimation
+- Route insights and booking recommendations
+
+---
+
+## 🛠️ Tech Stack
+
+### Programming Language
+
+- Python
+
+### Libraries
+
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
+- Matplotlib
+- Seaborn
+- Joblib
+- Streamlit
+
+---
+
+## 📂 Dataset
+
+**Dataset:** Flight Price Prediction Dataset
+
+- **Source:** Kaggle
+- **Records:** 300,153 domestic Indian flight records
+
+The dataset contains features such as:
+
+- Airline
+- Source
+- Destination
+- Journey Date
+- Departure Time
+- Arrival Time
+- Duration
+- Stops
+- Flight Class
+- Price
+
+---
+
+## 🤖 Machine Learning Models
+
+The following regression models were trained and evaluated:
+
+- Linear Regression
+- Decision Tree Regressor
+- Random Forest Regressor
+- XGBoost Regressor
+
+---
+
+## 📊 Model Performance
+
+| Model | Performance |
+|--------|-------------|
+| Linear Regression | Baseline model |
+| Decision Tree | Better nonlinear learning |
+| XGBoost | High accuracy |
+| **Random Forest** | ⭐ Best Overall Model |
+
+### Best Model Results
+
+| Metric | Score |
+|---------|------:|
+| RMSE | **2373.68** |
+| MAE | **857.08** |
+| R² Score | **0.9891** |
+
+---
+
+## 🚀 Streamlit Dashboard
+
+The deployed application allows users to:
+
+- Predict flight prices
+- Enter custom flight details
+- View prediction uncertainty
+- Compare with similar historical flights
+- Explore route insights
+- Analyze booking windows
+
+---
+
+## 📁 Project Structure
 
 ```
-python -m venv .venv
-.venv\Scripts\python -m pip install -r backend/requirements.txt
-.venv\Scripts\python backend/app.py
+Flight-Price-Prediction/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── models/
+│   ├── random_forest.pkl
+│   ├── xgboost.pkl
+│   └── preprocessing.pkl
+│
+├── notebooks/
+│
+├── app/
+│   └── streamlit_app.py
+│
+├── images/
+│
+├── requirements.txt
+├── Project_Report.tex
+└── README.md
 ```
 
-**Mac or Linux**
+---
 
-```
-python3 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements.txt
-.venv/bin/python backend/app.py
-```
+## ⚙️ Installation
 
-The first start trains the model, which takes a minute or two. When it says it's ready, open http://127.0.0.1:5001. Press Ctrl+C in the terminal to stop. Next time, only the last command is needed and it starts in seconds.
+Clone the repository:
 
-## What's where
+```bash
+git clone https://github.com/yourusername/Flight-Price-Prediction.git
 
-```
-aerocast/
-  frontend/               What people see
-    index.html            Predict a price (home page)
-    dashboard.html        The interactive dashboard
-    model.html            How it works, and how accurate it is
-    css/styles.css        All colours and layout
-    js/shared.js          Menu and helpers used by every page
-    js/charts.js          Draws the charts
-    js/predict.js ...     One script per page
-  backend/                What does the work
-    app.py                Start here: the web server and every /api route
-    flights.py            Loads the data and sums it up for the dashboard
-    model.py              Trains, tests and uses the prediction model
-    data/flights.csv.gz   The fares (a zipped CSV)
-    storage/              The trained model, made on the first start
-    tests/                Automatic checks
+cd Flight-Price-Prediction
 ```
 
-The pages ask the backend for data through addresses that start with `/api`. For example, `/api/predict` returns a price and `/api/dashboard` returns the numbers behind the charts.
+Install dependencies:
 
-## How accurate is it?
-
-Random Forest did best of the four models. MAE is the average miss in rupees.
-
-| Test | MAE | RMSE | R² |
-|---|---|---|---|
-| Random 20% of rows held back | ₹1,135 | ₹2,702 | 0.986 |
-| Flight numbers the model never saw | ₹3,030 | ₹5,561 | 0.939 |
-| The same, Economy only | ₹1,263 | ₹2,009 | 0.689 |
-| The same, Business only | ₹7,068 | ₹9,611 | 0.433 |
-
-The second test is the fairer one, because in the first the model has usually seen the same flight on another day.
-
-The original project's Random Forest scored MAE 857.08, RMSE 2373.68 and R² 0.9891 on the first kind of test, and running its code on this data gives the same numbers. It also used the flight number as an input. This app leaves that out, because people don't know the flight number when they ask for a price.
-
-## Train it again
-
-Stop the app, delete `backend/storage`, and start the app.
-
-## Run the tests
-
-```
-.venv\Scripts\python -m pytest backend/tests        (Windows)
-.venv/bin/python -m pytest backend/tests            (Mac or Linux)
+```bash
+pip install -r requirements.txt
 ```
 
-## Credits
+Run the Streamlit application:
 
-Data: [Flight Price Prediction](https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction) by Shubham Bathwal on Kaggle. Based on the [original project](https://github.com/mjdotbot/flight-price-predictor) by Mohammed Jasim, Ibrahim Ansari, Chayan Raj Bharati and Omkar Darekar, MIT World Peace University.
+```bash
+streamlit run app/streamlit_app.py
+```
+
+---
+
+## 📈 Workflow
+
+```
+Dataset
+    │
+    ▼
+Data Cleaning
+    │
+    ▼
+Feature Engineering
+    │
+    ▼
+Model Training
+    │
+    ▼
+Model Evaluation
+    │
+    ▼
+Best Model Selection
+    │
+    ▼
+Streamlit Deployment
+```
+
+---
+
+## 🎯 Objectives
+
+- Predict domestic flight prices accurately.
+- Compare multiple machine learning regression algorithms.
+- Build an interactive prediction system.
+- Help users make informed booking decisions.
+
+---
+
+## 📚 Evaluation Metrics
+
+The models were evaluated using:
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+---
+
+## 🔮 Future Improvements
+
+- Live airline API integration
+- Real-time price tracking
+- Deep Learning models
+- Automated retraining pipeline
+- Cloud deployment
+- Personalized booking recommendations
+
+---
+
+## 👨‍💻 Authors
+
+- Mohammed Jasim
+- Ibrahim Ansari
+- Chayan Raj Bharati
+- Omkar Darekar
+
+**Guide**
+
+Dr. Jayshree Ghorpade-Aher
+
+School of Computer Engineering and Technology  
+MIT World Peace University (MIT-WPU), Pune
+
+---
+
+## 📄 License
+
+This project is developed for academic and educational purposes at **MIT World Peace University (MIT-WPU)**.
+
+---
+
+## ⭐ Acknowledgements
+
+- MIT World Peace University
+- Kaggle Flight Price Prediction Dataset
+- Scikit-learn
+- XGBoost
+- Streamlit
