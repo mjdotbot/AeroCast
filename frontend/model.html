@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works: AeroCast</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="menu"></header>
+  <main>
+    <h1>How the prediction works</h1>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="prose">
+      <p>AeroCast uses a Random Forest: many decision trees that each guess a price, then get averaged. It learned from <span id="flights"></span> flights between six Indian cities, departing between 11 February and 31 March 2022.</p>
+    </div>
+    <section class="panel">
+      <h2>Which model did best?</h2>
+      <p class="hint">Each model learned from 80% of the flights, then guessed the prices of the other 20%.</p>
+      <div id="comparison"></div>
+    </section>
+    <section class="panel">
+      <h2>A harder test</h2>
+      <p class="hint">In the first test the model had often seen the same flight on a different day. Here, every flight number it's tested on is new to it.</p>
+      <div id="unseen"></div>
+    </section>
+    <section class="panel">
+      <h2>What moves the price most</h2>
+      <p class="hint">Each input's share of the Random Forest's decisions.</p>
+      <div id="importance"></div>
+    </section>
+    <div class="prose">
+      <h2>What the numbers mean</h2>
+      <p><strong>Average miss</strong> (MAE) is how far a guess is from the real price on average. <strong>Big-miss score</strong> (RMSE) is similar but counts large mistakes more. <strong>R²</strong> is how much of the difference between prices the model explains, where 1 is perfect.</p>
+      <h2>What it can't know</h2>
+      <p>The data covers seven weeks of 2022, so there are no holidays, fuel prices or seasons in it, and airlines have changed since. Use the predictions to understand how fares behave, not to budget a trip today.</p>
+      <p>Data: <a href="https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction">Flight Price Prediction on Kaggle</a>.</p>
+    </div>
+  </main>
+  <footer>Student project. Prices are estimates learned from February and March 2022 fares, not live quotes.</footer>
+  <script src="js/shared.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/model.js"></script>
+</body>
+</html>

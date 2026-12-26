@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard: AeroCast</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="menu"></header>
+  <main>
+    <h1>Fare dashboard</h1>
+    <p class="hint">Click any bar or route to filter everything else. Click it again to clear it.</p>
+    <p class="error" id="error" role="alert" hidden></p>
+    <form class="filters" id="filters">
+      <label>Class <select id="class"></select></label>
+      <label>Booked <select id="booked"></select></label>
+      <label>From <select id="from"></select></label>
+      <label>To <select id="to"></select></label>
+      <label>Airline <select id="airline"></select></label>
+      <label>Departure <select id="departure"></select></label>
+      <label>Stops <select id="stops"></select></label>
+      <button type="button" class="plain" id="clear">Clear filters</button>
+    </form>
+    <div id="charts">
+      <dl class="tiles">
+        <div><dt>Typical price</dt><dd id="median"></dd></div>
+        <div><dt>Cheapest fare</dt><dd id="cheapest"></dd></div>
+        <div><dt>Last 3 days vs 3+ weeks ahead</dt><dd id="late"></dd></div>
+        <div><dt>Flights in this view</dt><dd id="count"></dd></div>
+      </dl>
+      <section class="panel">
+        <h2>Typical price by days before departure</h2>
+        <div id="by-days"></div>
+      </section>
+      <div class="three">
+        <section class="panel"><h2>Typical price by airline</h2><div id="by-airline"></div></section>
+        <section class="panel"><h2>Typical price by departure time</h2><div id="by-departure"></div></section>
+        <section class="panel"><h2>Typical price by stops</h2><div id="by-stops"></div></section>
+      </div>
+      <section class="panel">
+        <h2>How many flights at each price</h2>
+        <div id="spread"></div>
+      </section>
+      <section class="panel">
+        <h2>Typical price by route</h2>
+        <div id="by-route"></div>
+      </section>
+      <p class="hint">Typical price means the median: half the flights cost less and half cost more.</p>
+    </div>
+  </main>
+  <footer>Student project. Prices are estimates learned from February and March 2022 fares, not live quotes.</footer>
+  <script src="js/shared.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

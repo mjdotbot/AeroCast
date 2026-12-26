@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroCast: flight price predictor</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="menu"></header>
+  <main>
+    <h1>What should this flight cost?</h1>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="predict">
+      <div class="column">
+        <form class="panel" id="trip">
+          <div class="cities">
+            <label>From <select id="from"></select></label>
+            <button type="button" class="plain" id="swap">Swap</button>
+            <label>To <select id="to"></select></label>
+          </div>
+          <label>Class <select id="class"></select></label>
+          <label>Airline <select id="airline"></select></label>
+          <label>Departure <select id="departure"></select></label>
+          <label>Stops <select id="stops"></select></label>
+          <label>Days before departure: <output id="days-shown" for="days"></output>
+            <input type="range" id="days">
+          </label>
+        </form>
+        <section class="panel" id="compare">
+          <h2>Other airlines, same day</h2>
+          <p class="hint">Your flight next to each other airline's most common one. Click one to choose it.</p>
+          <div id="airlines"></div>
+        </section>
+      </div>
+      <div class="column">
+        <section class="panel" id="result" aria-label="Predicted price">
+          <p id="route" class="route"></p>
+          <p id="price" class="price" aria-live="polite"></p>
+          <p id="level"></p>
+          <div id="range"></div>
+          <p id="advice" class="advice"></p>
+        </section>
+        <section class="panel">
+          <h2>Price by booking day</h2>
+          <p class="hint">Click the chart to choose that day.</p>
+          <div id="trend"></div>
+        </section>
+      </div>
+    </div>
+    <section class="panel">
+      <h2>Closest real flights in the data</h2>
+      <div id="similar"></div>
+    </section>
+  </main>
+  <footer>Student project. Prices are estimates learned from February and March 2022 fares, not live quotes.</footer>
+  <script src="js/shared.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/predict.js"></script>
+</body>
+</html>
